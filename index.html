@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokploy Deploy Envoy</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-labelledby="app-title">
+      <header>
+        <h1 id="app-title">Dokploy Deploy Envoy</h1>
+        <p class="lead">Connect to your Dokploy instance to unlock streamlined deployments.</p>
+      </header>
+      <form id="connection-form" novalidate>
+        <label class="field" for="api-url">
+          <span class="field__label">Dokploy API URL</span>
+          <input type="url" id="api-url" required autocomplete="url" placeholder="https://dokploy.giltine.com/api">
+        </label>
+        <label class="field" for="api-key">
+          <span class="field__label">API Key</span>
+          <input type="password" id="api-key" required autocomplete="off" placeholder="Enter your Dokploy API key">
+        </label>
+        <div class="actions">
+          <button type="button" id="test-button" class="btn">Test Connection</button>
+          <button type="submit" id="next-button" class="btn btn--primary" disabled>Next</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <section id="results" class="results" hidden aria-live="polite">
+        <header class="results__header">
+          <h2 class="results__title">Matching Containers</h2>
+          <p class="results__subtitle">Latest response from Dokploy.</p>
+        </header>
+        <div class="table-wrapper" role="region" aria-live="polite">
+          <table id="results-table">
+            <thead>
+              <tr id="results-header-row"></tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
