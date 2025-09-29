@@ -25,7 +25,6 @@ export function createTemplate({ ui, ctx }) {
     state.domains.api = `https://${s}-api.${root}`;
     state.domains.actions = `https://${s}-actions.${root}`;
     if (state.installDashboard) state.domains.dashboard = `https://${s}-dashboard.${root}`; else state.domains.dashboard = state.domains.dashboard || '';
-    return lines.join('\n');
   }
 
   // Simple reachability check via proxy (HEAD -> fallback GET)
@@ -223,12 +222,14 @@ export function createTemplate({ ui, ctx }) {
     if (state.installDashboard) { push('  dashboard:'); push('    image: ghcr.io/get-convex/convex-dashboard:33cef775a8a6228cbacee4a09ac2c4073d62ed13'); push('    expose:'); push('      - "6791"'); push('    environment:'); push('      - NEXT_PUBLIC_DEPLOYMENT_URL=${NEXT_PUBLIC_DEPLOYMENT_URL:-http://backend:3210}'); push('    depends_on:'); push('      backend:'); push('        condition: service_healthy'); push(''); }
     if (state.storage==='db') { push('  postgres:'); push('    image: postgres:15-alpine'); push('    environment:'); push('      - POSTGRES_DB=${POSTGRES_DB:-app}'); push('      - POSTGRES_USER=${POSTGRES_USER:-app}'); push('      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-}'); push('    volumes:'); push('      - pgdata:/var/lib/postgresql/data'); push('    expose:'); push('      - "5432"'); push('    restart: unless-stopped'); push(''); }
     push('volumes:'); push('  data:'); if (state.storage==='db') push('  pgdata:');
-    return lines.join('\\n');
+    return lines.join('\n');
 
   }
 
   return { render, getEnvLines, getDockerfile, isReady: () => !!(state.projectName && state.projectName.trim()) };
 }
+
+
 
 
 
