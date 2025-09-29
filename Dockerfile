@@ -1,10 +1,25 @@
 # syntax=docker/dockerfile:1
-FROM nginx:stable-alpine AS runtime
+FROM node:20-alpine AS runtime
 
-# Copy static site assets into nginx's web root
-COPY index.html /usr/share/nginx/html/
-COPY assets /usr/share/nginx/html/assets
+WORKDIR /app
 
-EXPOSE 80
+# Install production dependencies
+# Prefer npm ci when a lockfile exists; fall back to npm install otherwise.
+COPY package*.json ./
+RUN if [ -f package-lock.json ]; then \
+      npm ci --omit=dev --no-audit --no-fund; \
+    else \
+      npm install --omit=dev --no-audit --no-fund; \
+    fi
 
-# Rely on nginx default CMD
+# Copy app sources (static files + server)
+COPY index.html ./
+COPY assets ./assets
+COPY templates ./templates
+COPY server.js ./
+
+EXPOSE 3000
+
+ENV NODE_ENV=production
+
+CMD ["node", "server.js"]
